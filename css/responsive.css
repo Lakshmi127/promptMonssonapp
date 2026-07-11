@@ -1,0 +1,424 @@
+/* ============================================
+   MonsoonGuard AI - Responsive Design
+   Mobile-First Breakpoints
+   ============================================ */
+
+/* ============================================
+   Extra Small Devices (phones, 320px and up)
+   ============================================ */
+
+@media (max-width: 375px) {
+    :root {
+        --text-4xl: 1.75rem;
+        --text-3xl: 1.5rem;
+        --text-2xl: 1.25rem;
+    }
+    
+    .header-content {
+        padding: 0 var(--space-4);
+    }
+    
+    .logo-text {
+        display: none;
+    }
+    
+    .main-nav {
+        gap: var(--space-1);
+    }
+    
+    .nav-btn {
+        width: 2.25rem;
+        height: 2.25rem;
+    }
+    
+    .main-content {
+        padding: var(--space-4);
+    }
+    
+    .dashboard-grid,
+    .weather-grid,
+    .alerts-grid,
+    .community-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .quick-actions {
+        grid-template-columns: 1fr;
+    }
+    
+    .weather-metrics {
+        grid-template-columns: 1fr;
+    }
+    
+    .planner-interface {
+        grid-template-columns: 1fr;
+    }
+    
+    .planner-sidebar {
+        order: -1;
+    }
+    
+    .checklists-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .modal-content {
+        max-height: 95vh;
+    }
+    
+    .ai-assistant-btn {
+        width: 3.5rem;
+        height: 3.5rem;
+        bottom: var(--space-4);
+        right: var(--space-4);
+    }
+}
+
+/* ============================================
+   Small Devices (landscape phones, 576px and up)
+   ============================================ */
+
+@media (min-width: 576px) {
+    .dashboard-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .location-card {
+        grid-column: span 2;
+    }
+    
+    .weather-summary-card {
+        grid-column: span 1;
+    }
+    
+    .risk-card {
+        grid-column: span 1;
+    }
+    
+    .quick-actions-card {
+        grid-column: span 2;
+    }
+    
+    .forecast-card {
+        grid-column: span 2;
+    }
+}
+
+/* ============================================
+   Medium Devices (tablets, 768px and up)
+   ============================================ */
+
+@media (min-width: 768px) {
+    .header-content {
+        padding: 0 var(--space-8);
+    }
+    
+    .main-content {
+        padding: var(--space-8);
+    }
+    
+    .dashboard-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .location-card {
+        grid-column: span 1;
+    }
+    
+    .weather-summary-card {
+        grid-column: span 1;
+    }
+    
+    .risk-card {
+        grid-column: span 1;
+    }
+    
+    .quick-actions-card {
+        grid-column: span 2;
+    }
+    
+    .forecast-card {
+        grid-column: span 1;
+    }
+    
+    .weather-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .main-weather-card {
+        grid-column: span 2;
+    }
+    
+    .forecast-card-full {
+        grid-column: span 1;
+    }
+    
+    .map-card {
+        grid-column: span 2;
+    }
+    
+    .planner-interface {
+        grid-template-columns: 1fr 400px;
+    }
+    
+    .checklists-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .alerts-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .community-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ============================================
+   Large Devices (desktops, 992px and up)
+   ============================================ */
+
+@media (min-width: 992px) {
+    .dashboard-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+    
+    .location-card {
+        grid-column: span 2;
+    }
+    
+    .weather-summary-card {
+        grid-column: span 1;
+    }
+    
+    .risk-card {
+        grid-column: span 1;
+    }
+    
+    .quick-actions-card {
+        grid-column: span 2;
+    }
+    
+    .forecast-card {
+        grid-column: span 2;
+    }
+    
+    .weather-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .main-weather-card {
+        grid-column: span 1;
+    }
+    
+    .forecast-card-full {
+        grid-column: span 2;
+    }
+    
+    .map-card {
+        grid-column: span 3;
+    }
+    
+    .checklists-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .alerts-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .community-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* ============================================
+   Extra Large Devices (large desktops, 1200px and up)
+   ============================================ */
+
+@media (min-width: 1200px) {
+    .dashboard-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: var(--space-8);
+    }
+    
+    .weather-grid {
+        gap: var(--space-8);
+    }
+    
+    .checklists-grid {
+        gap: var(--space-8);
+    }
+    
+    .alerts-grid {
+        gap: var(--space-8);
+    }
+    
+    .community-grid {
+        gap: var(--space-8);
+    }
+}
+
+/* ============================================
+   Touch Device Optimizations
+   ============================================ */
+
+@media (hover: none) and (pointer: coarse) {
+    .nav-btn,
+    .icon-btn,
+    .action-btn,
+    .btn {
+        min-height: 44px;
+        min-width: 44px;
+    }
+    
+    .toggle-slider {
+        min-height: 44px;
+    }
+    
+    .toggle-slider::before {
+        width: 1.5rem;
+        height: 1.5rem;
+    }
+    
+    input[type="checkbox"],
+    input[type="radio"] {
+        min-width: 44px;
+        min-height: 44px;
+    }
+}
+
+/* ============================================
+   High DPI / Retina Displays
+   ============================================ */
+
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    .card {
+        border-width: 0.5px;
+    }
+}
+
+/* ============================================
+   Reduced Motion
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    
+    .rain-background::before,
+    .rain-background::after {
+        animation: none;
+    }
+}
+
+/* ============================================
+   Dark Mode System Preference
+   ============================================ */
+
+@media (prefers-color-scheme: dark) {
+    /* Already optimized for dark mode - no changes needed */
+}
+
+/* ============================================
+   Light Mode System Preference (optional support)
+   ============================================ */
+
+@media (prefers-color-scheme: light) {
+    /* Uncomment to support light mode */
+    /*
+    :root {
+        --color-navy-dark: #F8F9FA;
+        --color-navy-light: #E9ECEF;
+        --color-white: #0D1117;
+        --color-gray-100: #212529;
+        --color-gray-400: #495057;
+        --glass-bg: rgba(248, 249, 250, 0.9);
+        --glass-border: rgba(0, 0, 0, 0.1);
+    }
+    
+    body {
+        color: var(--color-gray-800);
+    }
+    
+    h1, h2, h3, h4, h5, h6 {
+        color: var(--color-gray-900);
+    }
+    
+    .logo-text {
+        color: var(--color-gray-900);
+    }
+    */
+}
+
+/* ============================================
+   Print Optimizations
+   ============================================ */
+
+@media print and (min-width: 576px) {
+    .dashboard-grid,
+    .weather-grid,
+    .checklists-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .card {
+        break-inside: avoid;
+        margin-bottom: 1rem;
+    }
+}
+
+/* ============================================
+   Landscape Orientation
+   ============================================ */
+
+@media (orientation: landscape) and (max-height: 500px) {
+    .app-header {
+        padding: var(--space-2) 0;
+    }
+    
+    .header-content {
+        padding: 0 var(--space-4);
+    }
+    
+    .main-content {
+        padding: var(--space-4);
+    }
+    
+    .page-header {
+        margin-bottom: var(--space-4);
+    }
+    
+    .chat-messages {
+        max-height: 200px;
+    }
+    
+    .ai-messages {
+        max-height: 200px;
+    }
+}
+
+/* ============================================
+   Portrait Orientation
+   ============================================ */
+
+@media (orientation: portrait) {
+    .weather-display {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .weather-icon-large {
+        width: 4rem;
+        height: 4rem;
+    }
+    
+    .travel-interface {
+        grid-template-columns: 1fr;
+    }
+}
