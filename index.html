@@ -28,6 +28,9 @@
     <!-- Rain Particle Background -->
     <div id="rain-container" class="rain-background" aria-hidden="true"></div>
     
+    <!-- Skip Link for Accessibility -->
+    <a href="#app-main-content" class="skip-link" data-i18n="common.skip_link">Skip to Main Content</a>
+    
     <!-- App Container -->
     <div id="app" class="app-container">
         <!-- Header -->
@@ -111,7 +114,7 @@
         </header>
         
         <!-- Main Content Area -->
-        <main class="main-content">
+        <main id="app-main-content" class="main-content">
             <!-- Dashboard View -->
             <section id="view-dashboard" class="view active" role="region" aria-label="Dashboard">
                 <div class="dashboard-container">
@@ -693,42 +696,50 @@
                             <label for="profile-family-size">Family Size</label>
                             <input type="number" id="profile-family-size" min="1" value="1" required>
                         </div>
-                        <div class="form-group">
-                            <label>Family Members with Special Needs</label>
+                        <fieldset class="form-group" style="border: none; padding: 0; margin: 0 0 var(--space-4) 0;">
+                            <legend style="font-size: var(--text-sm); font-weight: var(--font-medium); margin-bottom: var(--space-2); color: var(--color-gray-100); display: block;" data-i18n="profile.special">Family Members with Special Needs</legend>
                             <div class="checkbox-group">
                                 <label class="checkbox-label">
                                     <input type="checkbox" name="special-needs" value="elderly">
-                                    <span>Elderly (65+)</span>
+                                    <span data-i18n="profile.elderly">Elderly (65+)</span>
                                 </label>
                                 <label class="checkbox-label">
                                     <input type="checkbox" name="special-needs" value="disabled">
-                                    <span>Disabled</span>
+                                    <span data-i18n="profile.disabled">Disabled</span>
                                 </label>
                                 <label class="checkbox-label">
                                     <input type="checkbox" name="special-needs" value="children">
-                                    <span>Children (under 5)</span>
+                                    <span data-i18n="profile.children">Children (under 5)</span>
                                 </label>
                                 <label class="checkbox-label">
                                     <input type="checkbox" name="special-needs" value="pregnant">
-                                    <span>Pregnant</span>
+                                    <span data-i18n="profile.pregnant">Pregnant</span>
                                 </label>
                                 <label class="checkbox-label">
                                     <input type="checkbox" name="special-needs" value="pets">
-                                    <span>Pets</span>
+                                    <span data-i18n="profile.pets">Pets</span>
                                 </label>
                             </div>
-                        </div>
+                        </fieldset>
                         <div class="form-group">
-                            <label for="profile-housing">Housing Type</label>
+                            <label for="profile-housing" data-i18n="profile.housing">Housing Type</label>
                             <select id="profile-housing" required>
-                                <option value="apartment">Apartment</option>
-                                <option value="house">House</option>
-                                <option value="temporary">Temporary/Shelter</option>
-                                <option value="other">Other</option>
+                                <option value="apartment" data-i18n="profile.apartment">Apartment</option>
+                                <option value="house" data-i18n="profile.house">House</option>
+                                <option value="temporary" data-i18n="profile.temporary">Temporary/Shelter</option>
+                                <option value="other" data-i18n="profile.other">Other</option>
                             </select>
                         </div>
                         <div class="form-group">
-                            <label for="profile-medical">Medical Conditions</label>
+                            <label for="profile-budget" data-i18n="profile.budget">Preparedness Budget</label>
+                            <select id="profile-budget" required>
+                                <option value="low" data-i18n="profile.budget.low">Low (Essential supplies only)</option>
+                                <option value="medium" data-i18n="profile.budget.medium" selected>Medium (Standard preparedness kit)</option>
+                                <option value="high" data-i18n="profile.budget.high">High (Comprehensive backup systems & supplies)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="profile-medical" data-i18n="profile.medical">Medical Conditions</label>
                             <textarea id="profile-medical" rows="3" placeholder="List any medical conditions or medications..."></textarea>
                         </div>
                         <div class="form-group">
@@ -818,7 +829,7 @@
     <script>
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
-                navigator.serviceWorker.register('/service-worker.js')
+                navigator.serviceWorker.register('service-worker.js')
                     .then(registration => console.log('Service Worker registered'))
                     .catch(error => console.log('Service Worker registration failed:', error));
             });

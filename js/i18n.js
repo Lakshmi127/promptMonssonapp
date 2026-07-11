@@ -137,8 +137,13 @@ class I18nEngine {
                 'profile.apikey.note': 'Leave blank to use demo mode with simulated responses',
                 'profile.language': 'Preferred Language',
                 'profile.save': 'Save Profile',
+                'profile.budget': 'Preparedness Budget',
+                'profile.budget.low': 'Low (Essential supplies only)',
+                'profile.budget.medium': 'Medium (Standard preparedness kit)',
+                'profile.budget.high': 'High (Comprehensive backup systems & supplies)',
                 
                 // Common
+                'common.skip_link': 'Skip to Main Content',
                 'common.loading': 'Loading...',
                 'common.error': 'Error',
                 'common.success': 'Success',

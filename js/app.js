@@ -3,6 +3,35 @@
  * Handles routing, initialization, and coordination of all modules
  */
 
+function sanitizeHTML(html) {
+    if (!html) return '';
+    try {
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(html, 'text/html');
+        const forbiddenTags = ['script', 'style', 'iframe', 'object', 'embed', 'form', 'button', 'input', 'textarea', 'select', 'option'];
+        const allElements = doc.body.querySelectorAll('*');
+        allElements.forEach(el => {
+            if (forbiddenTags.includes(el.tagName.toLowerCase())) {
+                el.remove();
+                return;
+            }
+            Array.from(el.attributes).forEach(attr => {
+                const attrName = attr.name.toLowerCase();
+                const attrValue = attr.value.toLowerCase();
+                if (attrName.startsWith('on') || attrValue.startsWith('javascript:')) {
+                    el.removeAttribute(attr.name);
+                }
+            });
+        });
+        return doc.body.innerHTML;
+    } catch (e) {
+        console.error('HTML sanitization failed:', e);
+        const div = document.createElement('div');
+        div.textContent = html;
+        return div.innerHTML;
+    }
+}
+
 class MonsoonGuardApp {
     constructor() {
         this.currentView = 'dashboard';
@@ -31,6 +60,28 @@ class MonsoonGuardApp {
         
         // Get location and weather
         await this.initializeLocationAndWeather();
+        
+        // Ensure all SVGs are hidden from screen readers to improve accessibility
+        document.querySelectorAll('svg').forEach(svg => {
+            svg.setAttribute('aria-hidden', 'true');
+        });
+        
+        // Observe dynamic mutations to hide newly added SVGs as well
+        const observer = new MutationObserver((mutations) => {
+            mutations.forEach((mutation) => {
+                mutation.addedNodes.forEach((node) => {
+                    if (node.nodeType === Node.ELEMENT_NODE) {
+                        if (node.tagName.toLowerCase() === 'svg') {
+                            node.setAttribute('aria-hidden', 'true');
+                        }
+                        node.querySelectorAll('svg').forEach(svg => {
+                            svg.setAttribute('aria-hidden', 'true');
+                        });
+                    }
+                });
+            });
+        });
+        observer.observe(document.body, { childList: true, subtree: true });
         
         console.log('MonsoonGuard AI initialized successfully');
     }
@@ -330,6 +381,7 @@ class MonsoonGuardApp {
                 document.getElementById('profile-name').value = this.userProfile.name || '';
                 document.getElementById('profile-family-size').value = this.userProfile.familySize || 1;
                 document.getElementById('profile-housing').value = this.userProfile.housing || 'apartment';
+                document.getElementById('profile-budget').value = this.userProfile.budget || 'medium';
                 document.getElementById('profile-medical').value = this.userProfile.medical || '';
                 document.getElementById('profile-api-key').value = this.userProfile.apiKey || '';
                 document.getElementById('profile-language').value = this.userProfile.language || 'en';
@@ -382,6 +434,7 @@ class MonsoonGuardApp {
             familySize: parseInt(document.getElementById('profile-family-size').value),
             specialNeeds: Array.from(document.querySelectorAll('input[name="special-needs"]:checked')).map(cb => cb.value),
             housing: document.getElementById('profile-housing').value,
+            budget: document.getElementById('profile-budget').value,
             medical: document.getElementById('profile-medical').value,
             apiKey: document.getElementById('profile-api-key').value,
             language: document.getElementById('profile-language').value
@@ -537,7 +590,7 @@ class MonsoonGuardApp {
         
         // Mini forecast (dashboard)
         if (miniForecast) {
-            miniForecast.innerHTML = dailyData.time.slice(0, 7).map((date, index) => {
+            miniForecast.innerHTML = sanitizeHTML(dailyData.time.slice(0, 7).map((date, index) => {
                 const d = new Date(date);
                 const dayName = days[d.getDay()];
                 const temp = Math.round(dailyData.temperature_2m_max[index]);
@@ -553,12 +606,12 @@ class MonsoonGuardApp {
                         <span class="forecast-precip">${precip}mm</span>
                     </div>
                 `;
-            }).join('');
+            }).join(''));
         }
         
         // Full forecast (weather view)
         if (fullForecast) {
-            fullForecast.innerHTML = `
+            fullForecast.innerHTML = sanitizeHTML(`
                 <div class="forecast-row forecast-row-header">
                     <span>Day</span>
                     <span>Condition</span>
@@ -581,7 +634,7 @@ class MonsoonGuardApp {
                         </div>
                     `;
                 }).join('')}
-            `;
+            `);
         }
     }
     
@@ -654,24 +707,24 @@ class MonsoonGuardApp {
                 profile: this.userProfile
             });
             
-            messagesContainer.innerHTML += `
+            messagesContainer.innerHTML += sanitizeHTML(`
                 <div class="message system">
                     <div class="message-content">
                         <p>${response}</p>
                     </div>
                 </div>
-            `;
+            `);
             
             messagesContainer.scrollTop = messagesContainer.scrollHeight;
         } catch (error) {
             console.error('Error getting AI response:', error);
-            messagesContainer.innerHTML += `
+            messagesContainer.innerHTML += sanitizeHTML(`
                 <div class="message system">
                     <div class="message-content">
                         <p>Sorry, I encountered an error. Please try again.</p>
                     </div>
                 </div>
-            `;
+            `);
         }
     }
     
@@ -697,13 +750,13 @@ class MonsoonGuardApp {
                 profile: this.userProfile
             });
             
-            messagesContainer.innerHTML += `
+            messagesContainer.innerHTML += sanitizeHTML(`
                 <div class="message system">
                     <div class="message-content">
                         <p>${response}</p>
                     </div>
                 </div>
-            `;
+            `);
             
             messagesContainer.scrollTop = messagesContainer.scrollHeight;
         } catch (error) {
@@ -741,13 +794,13 @@ class MonsoonGuardApp {
                 profile: this.userProfile
             });
             
-            messagesContainer.innerHTML += `
+            messagesContainer.innerHTML += sanitizeHTML(`
                 <div class="message system">
                     <div class="message-content">
                         <p>${response}</p>
                     </div>
                 </div>
-            `;
+            `);
             
             messagesContainer.scrollTop = messagesContainer.scrollHeight;
         } catch (error) {
@@ -798,7 +851,7 @@ class MonsoonGuardApp {
         const assessment = document.getElementById('travel-assessment');
         
         resultCard.style.display = 'block';
-        assessment.innerHTML = '<div class="skeleton skeleton-text"></div><div class="skeleton skeleton-text"></div>';
+        assessment.innerHTML = sanitizeHTML('<div class="skeleton skeleton-text"></div><div class="skeleton skeleton-text"></div>');
         
         try {
             const AIEngine = (await import('./ai-engine.js')).default;
@@ -812,10 +865,10 @@ class MonsoonGuardApp {
                 weather: this.weatherData
             });
             
-            assessment.innerHTML = response;
+            assessment.innerHTML = sanitizeHTML(response);
         } catch (error) {
             console.error('Error analyzing travel:', error);
-            assessment.innerHTML = '<p>Error analyzing travel route</p>';
+            assessment.innerHTML = sanitizeHTML('<p>Error analyzing travel route</p>');
         }
     }
     
@@ -838,7 +891,7 @@ class MonsoonGuardApp {
         }
         
         const sheltersList = document.getElementById('shelters-list');
-        sheltersList.innerHTML = '<div class="skeleton skeleton-text"></div>';
+        sheltersList.innerHTML = sanitizeHTML('<div class="skeleton skeleton-text"></div>');
         
         // Simulated shelter data (in production, use real API)
         const shelters = [
@@ -847,15 +900,15 @@ class MonsoonGuardApp {
             { name: 'Sports Complex', distance: '3.8 km', address: '789 Park Rd' }
         ];
         
-        sheltersList.innerHTML = shelters.map(shelter => `
+        sheltersList.innerHTML = sanitizeHTML(shelters.map(shelter => `
             <div class="shelter-item">
                 <div class="shelter-info">
-                    <h3>${shelter.name}</h3>
-                    <p>${shelter.address} • ${shelter.distance}</p>
+                    <h3>${this.escapeHtml(shelter.name)}</h3>
+                    <p>${this.escapeHtml(shelter.address)} • ${this.escapeHtml(shelter.distance)}</p>
                 </div>
                 <button class="btn secondary small">Directions</button>
             </div>
-        `).join('');
+        `).join(''));
     }
     
     loadEmergencyContacts() {
@@ -869,15 +922,15 @@ class MonsoonGuardApp {
             { name: 'Disaster Management', number: '108' }
         ];
         
-        contactsContainer.innerHTML = contacts.map(contact => `
+        contactsContainer.innerHTML = sanitizeHTML(contacts.map(contact => `
             <div class="contact-item">
                 <div class="contact-info">
-                    <h3>${contact.name}</h3>
+                    <h3>${this.escapeHtml(contact.name)}</h3>
                     <p>24/7 Emergency</p>
                 </div>
-                <span class="contact-number">${contact.number}</span>
+                <span class="contact-number">${this.escapeHtml(contact.number)}</span>
             </div>
-        `).join('');
+        `).join(''));
     }
     
     toggleLanguage() {

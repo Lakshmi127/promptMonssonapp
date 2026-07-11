@@ -152,6 +152,7 @@ class AIEngine {
 Family: ${profile.familySize} members
 Special needs: ${profile.specialNeeds.join(', ') || 'None'}
 Housing: ${profile.housing}
+Budget: ${profile.budget || 'medium'}
 Medical: ${profile.medical || 'None specified'}
             `.trim();
         }
@@ -223,6 +224,7 @@ Format as a brief travel advisory (under 400 words).`;
             profileStr = `
 Family size: ${profile.familySize}
 Special needs: ${profile.specialNeeds.join(', ') || 'None'}
+Budget: ${profile.budget || 'medium'}
             `.trim();
         }
         

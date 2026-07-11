@@ -9,22 +9,22 @@ const DYNAMIC_CACHE = 'monsoonguard-dynamic-v1';
 
 // Assets to cache immediately
 const STATIC_ASSETS = [
-    '/',
-    '/index.html',
-    '/css/main.css',
-    '/css/components.css',
-    '/css/responsive.css',
-    '/js/app.js',
-    '/js/ai-engine.js',
-    '/js/weather.js',
-    '/js/geolocation.js',
-    '/js/alerts.js',
-    '/js/storage.js',
-    '/js/i18n.js',
-    '/js/maps.js',
-    '/js/checklist.js',
-    '/js/pdf-export.js',
-    '/manifest.json'
+    './',
+    'index.html',
+    'css/main.css',
+    'css/components.css',
+    'css/responsive.css',
+    'js/app.js',
+    'js/ai-engine.js',
+    'js/weather.js',
+    'js/geolocation.js',
+    'js/alerts.js',
+    'js/storage.js',
+    'js/i18n.js',
+    'js/maps.js',
+    'js/checklist.js',
+    'js/pdf-export.js',
+    'manifest.json'
 ];
 
 // External resources to cache
